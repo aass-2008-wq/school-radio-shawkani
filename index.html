@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع الإذاعة المدرسية - مدرسة الإمام الشوكاني</title>
+    <style>
+        /* ========== إعدادات عامة ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f0fe 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ========== الشريط العلوي ========== */
+        .navbar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .navbar-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        /* ========== قسم البطل ========== */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero .date {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1e3c72;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* ========== الحاوية الرئيسية ========== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #1e3c72;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700 0%, #ffed4e 100%);
+            border-radius: 2px;
+        }
+
+        /* ========== بطاقات الفقرات ========== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #2a5298;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: #1e3c72;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* ========== الجدول ========== */
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 4rem;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        thead {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        tbody tr:hover {
+            background: #f5f9ff;
+        }
+
+        /* ========== فريق الإذاعة ========== */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .team-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .team-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .team-info h4 {
+            color: #1e3c72;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* ========== ملفات التحميل ========== */
+        .downloads {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .download-btn {
+            background: white;
+            border: 2px solid #2a5298;
+            color: #2a5298;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .download-btn:hover {
+            background: #2a5298;
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        /* ========== مشغل الصوت ========== */
+        .audio-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 500px;
+            margin: 1rem 0;
+        }
+
+        .audio-note {
+            color: #666;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* ========== التذييل ========== */
+        footer {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        .footer-main {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .footer-sub {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* ========== زر العودة للأعلى ========== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1e3c72;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* ========== استجابة للأجهزة المحمولة ========== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .navbar-title {
+                font-size: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scroll-top {
+                bottom: 20px;
+                left: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <nav class="navbar">
+        <div class="logo">ش</div>
+        <div class="navbar-title">موقع الإذاعة المدرسية</div>
+    </nav>
+
+    <!-- قسم البطل -->
+    <section class="hero">
+        <h1>إذاعتنا لهذا اليوم</h1>
+        <div class="date">اليوم: الأحد – ١٠ / ٦ / ١٤٤٧هـ</div>
+        <p>مرحباً بكم في موقع الإذاعة المدرسية لمدرسة الإمام الشوكاني الابتدائية بالمذنب. نقدم لكم كل صباح باقة متنوعة من الفقرات الهادفة والمفيدة التي تنير عقولكم وتزكي نفوسكم. بإشراف المعلم مقرن المطيري.</p>
+        <button class="btn-start" onclick="scrollToPrograms()">ابدأ الإذاعة</button>
+    </section>
+
+    <!-- قسم فقرات الإذاعة -->
+    <div class="container">
+        <h2 class="section-title" id="programs">فقرات الإذاعة</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">📖</div>
+                <h3>آية وحديث</h3>
+                <p>قال تعالى: "وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ". وقال رسول الله ﷺ: "خيركم من تعلم القرآن وعلمه". نبدأ يومنا بكلام الله وسنة نبيه محمد عليه الصلاة والسلام.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💬</div>
+                <h3>كلمة الصباح</h3>
+                <p>الصدق منجاة والكذب مهلكة. أحبتي الطلاب، عليكم بالصدق في القول والعمل، فهو طريق النجاح في الدنيا والآخرة. كونوا صادقين مع أنفسكم ومع الآخرين، فالصدق يهدي إلى البر والبر يهدي إلى الجنة.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">❓</div>
+                <h3>هل تعلم؟</h3>
+                <p>هل تعلم أن القلب البشري يدق حوالي ١٠٠ ألف مرة في اليوم؟ وهل تعلم أن الأرض تدور حول الشمس بسرعة ١٠٧ ألف كيلومتر في الساعة؟ سبحان الله الخالق العظيم!</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">✨</div>
+                <h3>حكمة اليوم</h3>
+                <p>"العلم يرفع بيتاً لا عماد له، والجهل يهدم بيت العز والشرف". فاحرصوا يا طلابنا على طلب العلم والتفوق في دراستكم، فالعلم نور والجهل ظلام.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎵</div>
+                <h3>إنشاد</h3>
+                <p>نختم فقراتنا بنشيد جميل عن طلب العلم والجد والاجتهاد. "همتي همة الملوك ونفسي نفس حر ترى المذلة كفرا". بصوت طلابنا المميزين نرفع الهمم ونحفز العزائم.</p>
+            </div>
+        </div>
+
+        <!-- جدول الإذاعة -->
+        <h2 class="section-title">جدول الإذاعة لهذا الأسبوع</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>موضوع الإذاعة</th>
+                        <th>مقدم الفقرة الرئيسية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>الأحد</td>
+                        <td>فضل الصلاة</td>
+                        <td>الطالب: ........</td>
+                    </tr>
+                    <tr>
+                        <td>الاثنين</td>
+                        <td>بر الوالدين</td>
+                        <td>الطالب: ........</td>
+                    </tr>
+                    <tr>
+                        <td>الثلاثاء</td>
+                        <td>حفظ النعمة</td>
+                        <td>الطالب: ........</td>
+                    </tr>
+                    <tr>
+                        <td>الأربعاء</td>
+                        <td>النظافة من الإيمان</td>
+                        <td>الطالب: ........</td>
+                    </tr>
+                    <tr>
+                        <td>الخميس</td>
+                        <td>الأمانة والصدق</td>
+                        <td>الطالب: ........</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- فريق الإذاعة -->
+        <h2 class="section-title">فريق الإذاعة</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">🎤</div>
+                <div class="team-info">
+                    <h4>الطالب الأول</h4>
+                    <p>مقدم البرنامج</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">📚</div>
+                <div class="team-info">
+                    <h4>الطالب الثاني</h4>
+                    <p>قارئ القرآن</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">💡</div>
+                <div class="team-info">
+                    <h4>الطالب الثالث</h4>
+                    <p>فقرة هل تعلم</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">🎶</div>
+                <div class="team-info">
+                    <h4>الطالب الرابع</h4>
+                    <p>المنشد</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ملفات الإذاعة -->
+        <h2 class="section-title">ملفات جاهزة للإذاعة</h2>
+        <div class="downloads">
+            <a href="#" class="download-btn">
+                <span>📄 تحميل نص إذاعة عن بر الوالدين (PDF)</span>
+                <span>⬇</span>
+            </a>
+            <a href="#" class="download-btn">
+                <span>📄 تحميل نص إذاعة عن الصلاة (PDF)</span>
+                <span>⬇</span>
+            </a>
+            <a href="#" class="download-btn">
+                <span>📝 تحميل نص إذاعة عن اليوم الوطني (Word)</span>
+                <span>⬇</span>
+            </a>
+        </div>
+
+        <!-- مشغل الصوت -->
+        <h2 class="section-title">استمع إلى نموذج من إذاعتنا</h2>
+        <div class="audio-section">
+            <audio controls>
+                <!-- يمكن للمعلم إضافة رابط ملف الصوت هنا -->
+                <source src="" type="audio/mpeg">
+                متصفحك لا يدعم تشغيل الملفات الصوتية.
+            </audio>
+            <p class="audio-note">يمكن للمعلم إضافة ملف الإذاعة المسجل هنا.</p>
+        </div>
+    </div>
+
+    <!-- التذييل -->
+    <footer>
+        <p class="footer-main">موقع الإذاعة المدرسية – مدرسة الإمام الشوكاني الابتدائية بالمذنب</p>
+        <p class="footer-sub">برمجة وتصميم: الأستاذ مقرن المطيري</p>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <button class="scroll-top" onclick="scrollToTop()">⬆</button>
+
+    <script>
+        // التمرير السلس إلى قسم فقرات الإذاعة
+        function scrollToPrograms() {
+            document.getElementById('programs').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // التمرير السلس لأعلى الصفحة
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
